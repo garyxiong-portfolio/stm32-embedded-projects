@@ -1,0 +1,1 @@
+/* The application interrupt handlers are defined in main.c. */

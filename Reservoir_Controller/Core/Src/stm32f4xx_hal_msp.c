@@ -1,0 +1,1 @@
+/* The HAL peripheral setup hooks are defined in main.c. */
