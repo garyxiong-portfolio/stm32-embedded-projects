@@ -2,10 +2,13 @@
 
 Embedded C firmware and a two-layer Proteus adapter for a model vineyard irrigation system on the STM32 NUCLEO-F401RE. The controller fills a reservoir, checks its level with an ultrasonic sensor, then reverses the pump motor and positions a servo to irrigate three scheduled zones. A serial terminal reports motor-shaft RPM and reservoir depth while a two-digit timer PCB displays the level.
 
-- [Reservoir firmware, wiring and build instructions](Reservoir_Controller)
-- [Proteus schematic and PCB layout](Reservoir_Controller/hardware/Reservoir%20Adapter.pdsprj)
-- [Top copper](Reservoir_Controller/hardware/adapter-top.png) and [bottom copper](Reservoir_Controller/hardware/adapter-bottom.png)
-- [Reservoir video demonstration (coming soon)](Reservoir_Controller/README.md#video-demonstration)
+[Firmware, wiring and build instructions](Reservoir_Controller) · [Video demonstration (coming soon)](Reservoir_Controller/README.md#video-demonstration)
+
+| Component-side routing | Underside routing |
+| --- | --- |
+| ![Top layer with the pump, servo, sensor and timer connectors labelled](Reservoir_Controller/hardware/adapter-top.png) | ![Bottom layer with the Nucleo headers and decoupling capacitors labelled](Reservoir_Controller/hardware/adapter-bottom.png) |
+
+[Annotated layouts and circuit schematic (PDF)](Reservoir_Controller/hardware/reservoir-adapter.pdf) · [3D views](Reservoir_Controller/README.md#proteus-adapter-pcb) · [Proteus project](Reservoir_Controller/hardware/Reservoir%20Adapter.pdsprj)
 
 ## Peripheral examples
 

@@ -2,6 +2,18 @@
 
 This NUCLEO-F401RE bench prototype models a reservoir feeding three vineyard irrigation zones. The operator sets the inlet window, the order of the zones and the motor duty over USART2. A servo selects the pipe and an L9110 reverses the DC motor between filling and irrigation. One simulated hour lasts 12 seconds, so a full day runs in 4 minutes 48 seconds.
 
+## Proteus adapter PCB
+
+The 70 × 62 mm adapter plugs into the Nucleo through headers CN7 and CN10. The Proteus model shows the L9110 pump driver (U4), the speed potentiometer (RV1) and the timer display buffer (U1) on the component side. The red headers sit on opposite edges of the underside, with decoupling capacitors close to the ICs they serve.
+
+| Component-side detail | Full underside |
+| --- | --- |
+| ![3D view of U4 next to RV1 and the timer buffer U1 above the J3 connector](hardware/adapter-components-3d.png) | ![3D view of the underside with the two red Nucleo headers along the edges](hardware/adapter-underside-3d.png) |
+
+- The [drawing set (PDF)](hardware/reservoir-adapter.pdf) shows cable connections and test points on page 1, decoupling capacitors on page 2 and the full circuit schematic on page 3.
+- Follow the traces on the [top](hardware/adapter-top.png) and [bottom](hardware/adapter-bottom.png) layers. Use J5 as the ground reference to probe motor PWM at J10 (PB6) and the ultrasonic echo at J11 (PA6).
+- [Open the Proteus design](hardware/Reservoir%20Adapter.pdsprj) to inspect the schematic and both copper layers.
+
 ## Build and run
 
 1. In STM32CubeIDE, select **File > Import > General > Existing Projects into Workspace** and import this directory. Build the Debug or Release configuration. The project includes its STM32CubeF4 V1.28.3 HAL and CMSIS drivers, startup code and linker scripts.
@@ -37,14 +49,6 @@ The adapter uses 74HCT541 buffers for the 5 V digital outputs and a 74HC4050 for
 ## Calibration
 
 The constants at the top of [main.c](Core/Src/main.c) set the HC-SR04 full and empty distances (5 cm and 30 cm), encoder scale (20 rising edges per motor-shaft revolution) and distributor servo positions. The inlet uses a 2200 µs pulse. Zones 1, 2 and 3 use 800, 1200 and 1700 µs respectively. Adjust these values to the target travel, encoder wheel and servo alignment on the bench.
-
-## Proteus adapter PCB
-
-The [Proteus project](hardware/Reservoir%20Adapter.pdsprj) contains the schematic and both copper layers. CN7 and CN10 mate with the Nucleo. The adapter routes the motor driver, ultrasonic sensor, encoder, servo, RGB LED and timer-display connector. The two layout views below show the pad and track geometry from the native design, looking directly at each face.
-
-| Top copper and connector labels | Bottom copper |
-| --- | --- |
-| ![Top copper and connector labels of the reservoir adapter](hardware/adapter-top.png) | ![Bottom copper viewed from the underside](hardware/adapter-bottom.png) |
 
 ## Video demonstration
 
